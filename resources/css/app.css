@@ -1,0 +1,229 @@
+@import '@tabler/core/dist/css/tabler.min.css';
+@import '@tabler/icons-webfont/dist/tabler-icons.min.css';
+@import 'datatables.net-bs5/css/dataTables.bootstrap5.min.css';
+@import 'datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css';
+
+:root {
+    --app-sidebar-width: 15rem;
+}
+
+.sidebar-desktop {
+    width: var(--app-sidebar-width);
+    transition: transform 200ms ease, visibility 200ms ease;
+}
+
+.sidebar-desktop ~ .page-wrapper {
+    transition: margin-left 200ms ease;
+}
+
+.sidebar-collapsed .sidebar-desktop {
+    transform: translateX(-100%);
+    visibility: hidden;
+}
+
+.sidebar-collapsed .sidebar-desktop ~ .page-wrapper {
+    margin-left: 0;
+}
+
+.sidebar-mobile {
+    --tblr-offcanvas-width: min(85vw, 18rem);
+    width: var(--tblr-offcanvas-width);
+    background: var(--tblr-dark);
+}
+
+.sidebar-mobile .offcanvas-body {
+    display: flex;
+    overflow-y: auto;
+}
+
+.sidebar-mobile .navbar-nav {
+    flex: 1;
+    width: 100%;
+    padding: 0.75rem;
+}
+
+.sidebar-mobile .nav-link {
+    border-radius: var(--tblr-border-radius);
+    color: rgba(255, 255, 255, 0.72);
+    padding: 0.75rem;
+}
+
+.sidebar-mobile .nav-link:hover,
+.sidebar-mobile .nav-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-logout {
+    border: 0;
+    background: transparent;
+    color: var(--tblr-danger) !important;
+    text-align: left;
+}
+
+.sidebar-logout:hover {
+    background: rgba(var(--tblr-danger-rgb), 0.12) !important;
+}
+
+.app-alert-wrapper {
+    width: min(92vw, 520px);
+}
+
+.app-alert {
+    min-height: 9rem;
+    margin: 0;
+    padding: 1.75rem;
+    padding-right: 3.5rem;
+    border-width: 1px;
+}
+
+.lampiran-preview-container {
+    min-height: 60vh;
+    background: var(--tblr-bg-surface-secondary);
+}
+
+.lampiran-frame {
+    display: block;
+    width: 100%;
+    height: min(72vh, 800px);
+    border: 0;
+    background: #fff;
+}
+
+.lampiran-image {
+    display: inline-block;
+    max-width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+}
+
+.attachment-fullscreen-content {
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.attachment-fullscreen-body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--tblr-bg-surface-secondary);
+}
+
+.attachment-fullscreen-frame,
+.attachment-fullscreen-image-wrap {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.attachment-fullscreen-frame {
+    display: block;
+    background: #fff;
+}
+
+.attachment-fullscreen-image-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.attachment-fullscreen-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.dashboard-total-card {
+    overflow: hidden;
+    border: 0;
+    background: linear-gradient(135deg, var(--tblr-primary) 0%, #6f42c1 100%);
+    box-shadow: 0 0.5rem 1.5rem rgba(var(--tblr-primary-rgb), 0.22);
+}
+
+.dashboard-position-card {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.dashboard-position-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--tblr-shadow-card-hover);
+}
+
+.dashboard-position-name {
+    min-height: 2.5rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-unassigned-card {
+    border-style: dashed;
+}
+
+@media (max-width: 575.98px) {
+    .dashboard-total-card .card-body {
+        padding: 1.25rem;
+    }
+
+    .dashboard-position-card .card-body {
+        padding: 1rem;
+    }
+
+    .dashboard-position-card .h1 {
+        font-size: 1.75rem;
+    }
+}
+
+.dataTables_wrapper .row:first-child,
+.dataTables_wrapper .row:last-child {
+    padding: 1rem;
+}
+
+.datatable-container {
+    width: 100%;
+    overflow: visible;
+}
+
+table.dataTable .datatable-number-column {
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    padding-right: 0.5rem !important;
+    padding-left: 0.5rem !important;
+    text-align: center !important;
+    white-space: nowrap;
+}
+
+table.dataTable > tbody > tr.child ul.dtr-details {
+    display: block;
+    width: 100%;
+}
+
+table.dataTable > tbody > tr.child span.dtr-title {
+    min-width: 8rem;
+}
+
+table.dataTable.dtr-inline > tbody > tr > td.dtr-control::before {
+    margin-right: 0.4rem;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+@media (max-width: 991.98px) {
+    .page-wrapper {
+        margin-left: 0 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-desktop,
+    .sidebar-desktop ~ .page-wrapper {
+        transition: none;
+    }
+}
